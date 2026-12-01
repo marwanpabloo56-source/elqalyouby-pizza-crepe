@@ -20,6 +20,7 @@ import {
   getCartItemTotal,
 } from '../utils/menuHelpers';
 
+import { CashierOrderButton, cashierUrl, forgetCashierTicket } from './CashierOrderButton';
 import { getOrderWhatsappNumber } from '../utils/orderWhatsapp';
 
 interface CheckoutModalProps {
@@ -59,6 +60,7 @@ export function CheckoutModal({
     };
   }, [isOpen]);
 
+  const [receipt, setReceipt] = useState<{id: number; ticket: string} | null>(null);
   const [copied, setCopied] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [validationError, setValidationError] = useState('');
@@ -164,7 +166,19 @@ export function CheckoutModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-          {submittedRef ? (
+          {receipt ? (
+            <div className="py-8 text-center space-y-4" role="status">
+              <h3>وصل طلبك للقليوبي برقم #{receipt.id}</h3>
+              <p>الطلب في انتظار مراجعة الكاشير.</p>
+              <button type="button" className="rounded-lg bg-[#D4AF37] text-black px-5 py-3" onClick={async () => {
+                await forgetCashierTicket(receipt.ticket);
+                setReceipt(null);
+                setSubmittedRef(null);
+                onOrderSimulated();
+                onClose();
+              }}>تم وإفراغ السلة</button>
+            </div>
+          ) : submittedRef ? (
             <div className="py-8 max-w-xl mx-auto text-center space-y-5">
               <div className="w-16 h-16 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8 text-[#D4AF37]" />
@@ -172,7 +186,7 @@ export function CheckoutModal({
 
               <div>
                 <p className="text-xs text-[#D4AF37] font-semibold mb-1">
-                  اضغط على فتح واتساب وابعت رسالة الطلب
+                  {cashierUrl ? 'اختار طريقة واحدة لإرسال طلبك' : 'اضغط على فتح واتساب وابعت رسالة الطلب'}
                 </p>
                 <h3 className="font-display text-2xl font-bold text-[#F8F5EF]">
                   تم تجهيز رسالة الطلب بنجاح
@@ -198,6 +212,8 @@ export function CheckoutModal({
                   <span>{copied ? 'تم نسخ الرسالة' : 'نسخ نص الرسالة'}</span>
                 </button>
 
+                {cashierUrl && <CashierOrderButton ticket={previewMessage}
+                  onDelivered={id => setReceipt({id, ticket: previewMessage})} />}
                 {settings.demoWhatsappEnabled && shiftNumber ? (
                   <button
                     type="button"
