@@ -3,8 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/assets/logo-elqalyouby.png" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="القليوبي" />
+    <meta name="application-name" content="القليوبي" />
+    <meta name="app-build" content="2026-12-06-1" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <title>بيتزا وكريب القليوبي | الطعم اللي ملوش منافس</title>
     <meta
       name="description"
@@ -23,9 +33,178 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* شريط تثبيت التطبيق */
+      #pwaInstall[hidden], #pwaHelp[hidden] { display: none !important; }
+      #pwaInstall {
+        position: fixed; z-index: 45;
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+        left: 12px; right: 12px;
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 10px; border-radius: 14px;
+        background: rgba(23, 23, 23, 0.97);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        font-family: 'Cairo', sans-serif; direction: rtl;
+        animation: pwaInstallIn 0.35s ease-out;
+      }
+      @keyframes pwaInstallIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      #pwaInstall .pwa-txt { flex: 1 1 auto; min-width: 0; }
+      #pwaInstall .pwa-title { font-size: 12.5px; font-weight: 700; color: #F8F5EF; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #pwaInstall .pwa-sub { font-size: 10.5px; color: #D4AF37; line-height: 1.4; margin-top: 1px; }
+      #pwaInstall button { font-family: inherit; cursor: pointer; border: 0; }
+      #pwaInstallBtn {
+        flex: 0 0 auto; padding: 7px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 800;
+        color: #FFFFFF; background: linear-gradient(to top right, #B91C1C, #E03030);
+        box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
+      }
+      #pwaInstallClose {
+        flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; font-size: 12px; line-height: 1;
+        color: #A8A29E; background: transparent; padding: 0;
+      }
+      #pwaInstallClose:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+      #pwaHelp {
+        position: fixed; z-index: 46; left: 12px; right: 12px;
+        bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+        padding: 11px 13px 12px; border-radius: 16px;
+        background: rgba(23, 23, 23, 0.99);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        font-family: 'Cairo', sans-serif; direction: rtl;
+        animation: pwaInstallIn 0.25s ease-out;
+      }
+      #pwaHelp .pwa-h { font-size: 12.5px; font-weight: 800; color: #D4AF37; margin: 0 0 5px; }
+      #pwaHelp ol { margin: 0; padding: 0 16px 0 0; }
+      #pwaHelp li { font-size: 11.5px; color: #F8F5EF; line-height: 1.7; }
+      #pwaHelp b { color: #D4AF37; }
+      @media (max-width: 767px) { body.pwa-install-open { padding-bottom: 64px; } }
+      /* على الشاشات الكبيرة: كارت صغير تحت يمين، مش شريط عريض */
+      @media (min-width: 768px) {
+        #pwaInstall { left: auto; right: 24px; bottom: 24px; max-width: 360px; }
+        #pwaHelp { left: auto; right: 24px; bottom: 86px; max-width: 360px; }
+      }
+    </style>
   </head>
   <body class="bg-[#090909] text-[#F8F5EF] antialiased selection:bg-[#B91C1C] selection:text-white">
+    <div id="pwaInstall" dir="rtl" role="dialog" aria-label="تثبيت تطبيق بيتزا وكريب القليوبي" hidden>
+      <div class="pwa-txt">
+        <div class="pwa-title">ثبّت تطبيق القليوبي</div>
+        <div class="pwa-sub" id="pwaInstallSub">من غير متصفح · يشتغل أوفلاين</div>
+      </div>
+      <button id="pwaInstallBtn" type="button">تثبيت</button>
+      <button id="pwaInstallClose" type="button" aria-label="إغلاق">&#10005;</button>
+    </div>
+    <div id="pwaHelp" dir="rtl" role="dialog" aria-label="طريقة تثبيت التطبيق" hidden>
+      <p class="pwa-h">طريقة التثبيت في خطوتين</p>
+      <ol id="pwaHelpSteps"></ol>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        /* 1) السيرفس وركر + تحديث فوري في أول فتحة */
+        if ('serviceWorker' in navigator) {
+          var hadController = !!navigator.serviceWorker.controller;
+          var reloading = false;
+          function reloadOnce() {
+            if (reloading) return;
+            reloading = true;
+            window.location.reload();
+          }
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!hadController) return;
+            reloadOnce();
+          });
+          navigator.serviceWorker.addEventListener('message', function (event) {
+            var data = event.data || {};
+            if (data.type === 'SW_UPDATED' && hadController) reloadOnce();
+          });
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+              .then(function (reg) {
+                reg.update().catch(function () {});
+                setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+                document.addEventListener('visibilitychange', function () {
+                  if (document.visibilityState === 'visible') reg.update().catch(function () {});
+                });
+              })
+              .catch(function (err) { console.warn('Service worker registration failed:', err); });
+          });
+        }
+
+        /* 2) شريط التثبيت — بيظهر على أي مقاس، مش مشروط بـ beforeinstallprompt */
+        var banner = document.getElementById('pwaInstall');
+        var help = document.getElementById('pwaHelp');
+        var helpSteps = document.getElementById('pwaHelpSteps');
+        var installBtn = document.getElementById('pwaInstallBtn');
+        var closeBtn = document.getElementById('pwaInstallClose');
+        var subText = document.getElementById('pwaInstallSub');
+        if (!banner) return;
+
+        /* أي مفتاح رفض قديم يتمسح، ومفيش إخفاء دائم */
+        try { localStorage.removeItem('qalyouby_install_dismissed_at'); } catch (e) {}
+        var SESSION_KEY = 'qalyouby_install_hidden_session';
+        var hiddenThisSession = false;
+        try { hiddenThisSession = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+
+        function isStandalone() {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true;
+        }
+        function show() {
+          if (isStandalone() || hiddenThisSession) return;
+          banner.hidden = false;
+          document.body.classList.add('pwa-install-open');
+        }
+        function hide(keepSession) {
+          banner.hidden = true;
+          if (help) help.hidden = true;
+          document.body.classList.remove('pwa-install-open');
+          if (keepSession) {
+            hiddenThisSession = true;
+            try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+          }
+        }
+
+        /* 3) تعليمات قصيرة حسب الجهاز، بتظهر لو مفيش نافذة تثبيت من المتصفح */
+        var ua = navigator.userAgent;
+        var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (helpSteps) {
+          helpSteps.innerHTML = isIOS
+            ? '<li>دوس على زر <b>المشاركة</b> (المربع اللي فيه سهم لفوق) تحت في سفاري</li>' +
+              '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> وبعدين دوس <b>إضافة</b></li>'
+            : '<li>دوس على <b>النقط التلاتة</b> فوق يمين المتصفح</li>' +
+              '<li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li>';
+        }
+        if (subText) subText.textContent = 'من غير متصفح · يشتغل أوفلاين';
+
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (event) {
+          event.preventDefault();
+          deferredPrompt = event;
+        });
+
+        closeBtn.addEventListener('click', function () { hide(true); });
+
+        installBtn.addEventListener('click', function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') hide(true);
+              deferredPrompt = null;
+            }).catch(function () { deferredPrompt = null; });
+            return;
+          }
+          if (help) help.hidden = !help.hidden;
+        });
+
+        window.addEventListener('appinstalled', function () { hide(true); });
+
+        /* يظهر بعد ثانية ونص من الفتح، وفي كل زيارة */
+        setTimeout(show, 1500);
+        window.addEventListener('load', function () { setTimeout(show, 900); });
+      })();
+    </script>
   </body>
 </html>

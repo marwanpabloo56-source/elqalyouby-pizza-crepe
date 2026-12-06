@@ -1,0 +1,35 @@
+{
+  "id": "/elqalyouby-pizza-crepe/",
+  "name": "بيتزا وكريب القليوبي",
+  "short_name": "القليوبي",
+  "description": "بيتزا إيطالي وشرقي، فطائر بلدي محشوة وحلو، كريب وصاروخ من بيتزا وكريب القليوبي - أحفاد أبو سريع.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/elqalyouby-pizza-crepe/",
+  "scope": "/elqalyouby-pizza-crepe/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "المنيو",
+      "short_name": "المنيو",
+      "url": "/elqalyouby-pizza-crepe/#menu",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "الفروع",
+      "short_name": "الفروع",
+      "url": "/elqalyouby-pizza-crepe/#branches",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
